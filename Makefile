@@ -3,7 +3,7 @@
 # Convenience commands for container lifecycle, configuration, tests, and backups
 # ==============================================================================
 
-.PHONY: help up start down stop restart status ps logs logs-litellm logs-db logs-grafana logs-prometheus build clean validate quickstart backup restore health test-models test-api lint dsh install-cli
+.PHONY: help up start down stop restart status ps logs logs-litellm logs-db logs-grafana logs-prometheus build clean validate quickstart backup restore health test-models test-api test doctor lint dsh install-cli
 
 # Default target when invoking `make` without arguments
 .DEFAULT_GOAL := help
@@ -121,6 +121,13 @@ test-api: ## Diagnostics: Run Bruno API endpoint tests against Local environment
 	else \
 		cd collections/bruno && npx @usebruno/cli run --env Local; \
 	fi
+
+test: ## Diagnostics: Run hlm CLI tests and Python unit tests
+	@bash scripts/test_hlm.sh
+	@python3 -m unittest discover -s tests
+
+doctor: ## Diagnostics: Check local dependencies and configuration files
+	@./scripts/hlm doctor
 
 lint: ## Diagnostics: Run pre-commit checks on repository
 	@if command -v pre-commit >/dev/null 2>&1; then \
