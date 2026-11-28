@@ -217,3 +217,20 @@ You can verify the config with `--dump-config`, or configure `http://127.0.0.1:4
 
 - **Run locally, not in Docker Compose:** Run `dsh` on the machine where you edit code (e.g., macOS) and point it to `http://127.0.0.1:4000/v1` (or your Tailscale URL if `home-lite-llm` runs on a remote host), because `dsh` reads local project files and executes commands.
 - **Remote host access:** Start with `npx @deepseek-ai/dsh web --no-open` and never expose port `3080` to the public internet (per `SAFETY.md`); restrict access behind Tailscale or Cloudflare Access.
+
+---
+
+## 7. Free API Key Providers (No Credit Card Required)
+
+| Provider | Key URL | Base URL / Free Tier Notes |
+| :--- | :--- | :--- |
+| **Google AI Studio (Gemini)** | [aistudio.google.com/apikey](https://aistudio.google.com/apikey) | Free Tier `AIza...` key without a credit card ([AI Studio Docs](https://aistudio.google.com/docs/api-key)) |
+| **GroqCloud** | [console.groq.com/keys](https://console.groq.com/keys) | `https://api.groq.com/openai/v1` — OpenAI-compatible fast inference |
+| **OpenRouter (`:free`)** | [openrouter.ai/keys](https://openrouter.ai/keys) | `https://openrouter.ai/api/v1` — `openrouter/free` router or `:free` models (20 RPM / 50 RPD) |
+| **NVIDIA NIM / Cerebras** | [build.nvidia.com](https://build.nvidia.com) · [cloud.cerebras.ai](https://cloud.cerebras.ai) | `https://integrate.api.nvidia.com/v1` · `https://api.cerebras.ai/v1` |
+
+### Connecting to `dsh`
+
+- **Via `home-lite-llm` (Recommended):** Add all free keys to `.env` and run `hlm dsh`. When one provider hits an HTTP `429` rate limit, LiteLLM automatically fails over to the next provider.
+- **Directly in `dsh`:** Open `dsh web`, go to **Settings → Models → Add a custom provider** (`openai-completions`), or use `openrouter.patch.yml`.
+- **Keyless Local Alternative:** Run `ollama launch dsh --model qwen3.8` with zero API keys.
