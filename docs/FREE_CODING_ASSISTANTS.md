@@ -33,6 +33,7 @@ opencode
 Inside OpenCode, run `/models` and activate `DeepSeek V4.1 Flash Free`.
 
 - **Limits (as of 2026-11-21):** 200K context, 32K output (free only inside OpenCode during the promotional period).
+- **External Harness Note (`dsh` / `home-lite-llm`):** Generating a Personal API key (`oc_sk_...`) in [OpenCode Console](https://opencode.ai/console) is free, but free models only work inside OpenCode itself. Calling them from external harnesses returns HTTP `403`, and calling paid models with `$0` balance returns HTTP `402` unless you add Credits or subscribe to OpenCode Go. Use Google AI Studio, GroqCloud, OpenRouter (`:free`), or NVIDIA NIM / Cerebras for external `dsh` / `home-lite-llm` keys.
 
 ---
 
