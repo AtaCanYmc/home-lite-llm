@@ -68,7 +68,7 @@ Create `ollama.patch.yml`:
       ollama:
         displayName: Ollama (Local)
         api: openai-completions
-        baseURL: http://127.0.0.1:11434/v1
+        baseURL: http://127.0.0.1:11434/v1   # LM Studio: :1234/v1 | vLLM: :8000/v1
         apiKeyEnv: OLLAMA_API_KEY
         compat:
           supportsDeveloperRole: false
