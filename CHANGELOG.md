@@ -5,6 +5,27 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.0](https://github.com/AtaCanYmc/home-lite-llm/compare/v1.3.1...v1.4.0) (2026-11-30)
+
+
+### Features
+
+* **dx,ci:** add GitHub templates, completions, alerts, unit tests, and DevContainer ([de23994](https://github.com/AtaCanYmc/home-lite-llm/commit/de239940598f753d7c89bc72496867f4a666d6fc))
+
+
+### Bug Fixes
+
+* **ci:** pin pages upload/deploy actions to v3/v4 ([e187165](https://github.com/AtaCanYmc/home-lite-llm/commit/e187165b4786fc39e1241c8d2fc87047a04fdc88))
+
+
+### Documentation
+
+* add AGENTS.md for coding guidance and repository overview ([4fad022](https://github.com/AtaCanYmc/home-lite-llm/commit/4fad02237bb0b2ae79dc2abbb0471cc0e88484f7))
+* add Copilot Instructions for repository overview and usage guidelines ([e442c14](https://github.com/AtaCanYmc/home-lite-llm/commit/e442c145a0a88d7be3160845461c84cf3b535f74))
+* add free no-card API key providers for dsh ([0849f54](https://github.com/AtaCanYmc/home-lite-llm/commit/0849f5405c4dec7efd37269c87e0e09e42e86acd))
+* add LM Studio and vLLM baseURL ports to ollama.patch.yml example ([b007c78](https://github.com/AtaCanYmc/home-lite-llm/commit/b007c78ce343e2d1b6095ce26214def2f5d0e866))
+* clarify OpenCode Console API key 403/402 limits for external harnesses ([3fbbc64](https://github.com/AtaCanYmc/home-lite-llm/commit/3fbbc645935bb6a37ff2ec600bb5299ded9987a8))
+
 ## [1.3.1](https://github.com/AtaCanYmc/home-lite-llm/compare/v1.3.0...v1.3.1) (2026-11-27)
 
 
